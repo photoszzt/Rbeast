@@ -19,6 +19,8 @@
 	#elif M_INTERFACE==1
 		#define DllExport 
 		#pragma comment(linker, "/export:mexFunction")  //(Linker option) export:mexFunction   
+    #elif G_INTERFACE==1
+		#define DllExport   __declspec( dllexport )
     #endif
 
 	#define INCLUDE_PTHREAD(_X_) QUOTE_IT(C:/USERS/zhaokg/Documents/Visual Studio 2013/Projects/Matlab_Mex_Test/Pthread_IncludeLib/_X_ )
@@ -234,7 +236,7 @@ sure that NO_IMPORT_ARRAY is #defined before #including that file.
 
 // bool is defined in matlab's tmwtypes.h
 // bool is a keyword in C24
-#if R_INTERFACE==1 || P_INTERFACE==1
+#if R_INTERFACE==1 || P_INTERFACE==1 || G_INTERFACE==1
 	#ifndef Bool
 		//typedef uint8_t Bool;
 		#define  Bool  unsigned char

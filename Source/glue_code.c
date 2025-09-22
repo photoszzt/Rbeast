@@ -25,7 +25,7 @@
 
 #include "beastv2_io.h"
 
-#if  ( !defined(R_RELEASE) && !defined(M_RELEASE) && !defined(P_RELEASE)  ) || defined( PLAY_MODE)
+#if  ( !defined(R_RELEASE) && !defined(M_RELEASE) && !defined(P_RELEASE) && !defined(G_INTERFACE) ) || defined( PLAY_MODE)
 #include "mrbeast_header.h"
 #include "mrbeast_io.h" 
 #include "sbmfast.h"
@@ -557,6 +557,7 @@ void * mainFunction(void *prhs[], int nrhs) {
 
 	}
 	#if !defined(R_RELEASE) &&  !defined(M_RELEASE) &&  !defined(P_RELEASE)
+	#if !defined(G_INTERFACE) || G_INTERFACE != 1
 	else if  (__IS_STRING_EQUAL(algorithm, "mrbeast"))
 	{
 		MV_OPTIONS         option;
@@ -584,6 +585,7 @@ void * mainFunction(void *prhs[], int nrhs) {
 		mrbeast_main_core();
 		MV_DeallocateTimeSeriesIO(option.io);
 	} 
+	#endif
 	#endif
 
 	else if (__IS_STRING_EQUAL(algorithm, svd)) {
@@ -1106,6 +1108,27 @@ PyMODINIT_FUNC PyInit_Rbeast() {
   currentModule= m;
   return m;
 }
+
+#elif G_INTERFACE == 1
+
+// Go interface implementation
+void* gexFunction(void** args, int nargs) {
+    if (nargs == 0) return NULL;
+    
+    // Convert Go objects to format expected by mainFunction
+    void* prhs[10];
+    int nrhs = nargs < 10 ? nargs : 10;
+    
+    for (int i = 0; i < nrhs; i++) {
+        prhs[i] = args[i];
+    }
+    
+    // Call the main BEAST function
+    void* result = mainFunction(prhs, nrhs);
+    
+    return result;
+}
+
 #endif
 
 

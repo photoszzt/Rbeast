@@ -55,6 +55,27 @@ void BEAST2_print_options(A(OPTIONS_PTR)  opt)
 	char* nanstr     ="float('nan')";
 	char* em1 = "";
 	char* em2 = "";
+#elif G_INTERFACE==1
+	char* dateNumOriginStr = "1970-01-01";
+	char comment = '//';
+	char filler = '.';
+	char dashdot = '_';
+	char* emptyList  = "empty options";
+	char* logicals[] = { "false", "true" };
+	char* nanstr = "NaN";
+	char* em1 = "";
+	char* em2 = "";
+#else
+	// Default fallback for other interfaces
+	char* dateNumOriginStr = "1970-01-01";
+	char comment = '#';
+	char filler = '.';
+	char dashdot = '_';
+	char* emptyList  = "empty";
+	char* logicals[] = { "false", "true" };
+	char* nanstr = "NaN";
+	char* em1 = "";
+	char* em2 = "";
 #endif
 
 	I08 hasSeasonCmpnt  = opt->prior.basisType[0] == SEASONID || opt->prior.basisType[0] == DUMMYID || opt->prior.basisType[0] == SVDID;
